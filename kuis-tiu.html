@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan TIU CPNS - Umbi Negeri</title>
+<meta name="description" content="10 soal latihan TIU CPNS gratis, lengkap dengan skor dan pembahasan.">
+<style>
+  :root { --hijau: #1d7f52; --hijau-muda: #e3f4ea; --tinta: #17352a; --redup: #557264; --garis: #c4dccf; --merah: #b93434; --merah-muda: #fbe9e9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f6fbf8; color: var(--tinta); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 600px; margin: 0 auto; padding: 24px 20px 48px; }
+  .merek { font-weight: 700; color: var(--hijau); text-decoration: none; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 28px 0 12px; }
+  h2 { font-size: 21px; line-height: 1.4; margin: 6px 0 20px; outline: none; }
+  .redup { color: var(--redup); font-size: 15px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+  .utama { width: 100%; min-height: 52px; margin-top: 20px; border: 0; border-radius: 10px; background: var(--hijau); color: #fff; font-weight: 700; }
+  .kedua { width: 100%; min-height: 52px; margin-top: 12px; border: 2px solid var(--hijau); border-radius: 10px; background: #fff; color: var(--hijau); font-weight: 700; }
+
+  /* Bulatan kemajuan, seperti lembar jawaban */
+  .lembar { display: flex; gap: 6px; margin: 24px 0; }
+  .lembar span { width: 20px; height: 20px; border: 2px solid var(--garis); border-radius: 50%; }
+  .lembar .kini { border-color: var(--tinta); }
+  .lembar .benar { background: var(--hijau); border-color: var(--hijau); }
+  .lembar .salah { background: #fff; border-color: var(--merah); border-width: 5px; }
+
+  .pilihan { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 54px; margin-bottom: 10px; padding: 10px 14px; text-align: left; background: #fff; border: 2px solid var(--garis); border-radius: 10px; }
+  .pilihan b { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border: 2px solid currentColor; border-radius: 50%; font-size: 14px; }
+  .pilihan:disabled { cursor: default; color: var(--tinta); opacity: 1; }
+  .pilihan.benar { border-color: var(--hijau); background: var(--hijau-muda); }
+  .pilihan.benar b { background: var(--hijau); border-color: var(--hijau); color: #fff; }
+  .pilihan.salah { border-color: var(--merah); background: var(--merah-muda); }
+  .pilihan.salah b { background: var(--merah); border-color: var(--merah); color: #fff; }
+
+  .bahas { margin-top: 18px; padding: 16px; border-radius: 10px; background: #fff; border: 1px solid var(--garis); }
+  .bahas p { margin: 6px 0 0; }
+  .skor { font-size: 72px; font-weight: 800; line-height: 1; color: var(--hijau); margin: 28px 0 8px; }
+  .skor small { font-size: 26px; color: var(--redup); }
+  .ulas { padding: 14px 0; border-top: 1px solid var(--garis); }
+  .ulas p { margin: 4px 0; }
+</style>
+</head>
+<body>
+<main>
+  <a class="merek" href="./">Umbi Negeri</a>
+  <div id="layar"></div>
+  <noscript>Kuis ini memerlukan JavaScript. Aktifkan JavaScript di browser Anda.</noscript>
+</main>
+
+<script>
+/* ============ DAFTAR SOAL ============
+   Untuk menambah soal, salin satu blok { ... }, lalu ubah isinya.
+   "jawaban" harus sama persis dengan salah satu "pilihan".
+   Urutan soal dan pilihan diacak otomatis. */
+const SOAL = [
+  {
+    jenis: "Deret angka",
+    tanya: "3, 7, 15, 31, 63, ...",
+    pilihan: ["95", "125", "126", "127", "131"],
+    jawaban: "127",
+    bahas: "Setiap angka dikali 2 lalu ditambah 1. Jadi 63 × 2 + 1 = 127."
+  },
+  {
+    jenis: "Deret angka",
+    tanya: "2, 5, 4, 10, 8, 20, 16, ...",
+    pilihan: ["24", "30", "32", "36", "40"],
+    jawaban: "40",
+    bahas: "Ada dua deret yang berselang-seling. Deret pertama 2, 4, 8, 16 dan deret kedua 5, 10, 20. Keduanya dikali 2, jadi angka berikutnya 20 × 2 = 40."
+  },
+  {
+    jenis: "Analogi",
+    tanya: "PETANI : CANGKUL = ... : ...",
+    pilihan: ["Guru : Murid", "Nelayan : Jala", "Koki : Restoran", "Penjahit : Baju", "Pilot : Bandara"],
+    jawaban: "Nelayan : Jala",
+    bahas: "Cangkul adalah alat kerja petani, seperti jala adalah alat kerja nelayan. Restoran dan bandara adalah tempat, baju adalah hasil kerja, dan murid adalah orang yang diajar."
+  },
+  {
+    jenis: "Silogisme",
+    tanya: "Semua peserta pelatihan mendapat sertifikat. Sebagian pencari kerja adalah peserta pelatihan. Kesimpulannya:",
+    pilihan: ["Semua pencari kerja mendapat sertifikat", "Sebagian pencari kerja mendapat sertifikat", "Semua yang mendapat sertifikat adalah pencari kerja", "Tidak ada pencari kerja yang mendapat sertifikat", "Semua peserta pelatihan adalah pencari kerja"],
+    jawaban: "Sebagian pencari kerja mendapat sertifikat",
+    bahas: "Pencari kerja yang ikut pelatihan pasti mendapat sertifikat. Karena yang ikut hanya disebut sebagian, kesimpulannya juga hanya berlaku untuk sebagian."
+  },
+  {
+    jenis: "Logika",
+    tanya: "Jika hujan deras, upacara dipindah ke aula. Hari ini upacara tidak dipindah ke aula. Kesimpulannya:",
+    pilihan: ["Hari ini hujan deras", "Hari ini tidak hujan deras", "Upacara dibatalkan", "Aula sedang dipakai", "Hari ini pasti cerah"],
+    jawaban: "Hari ini tidak hujan deras",
+    bahas: "Polanya: jika A maka B, ternyata bukan B, jadi bukan A. Pilihan \"pasti cerah\" keliru karena bisa saja mendung atau gerimis."
+  },
+  {
+    jenis: "Hitungan",
+    tanya: "Suatu pekerjaan selesai dalam 10 hari oleh 6 orang. Agar selesai dalam 4 hari, berapa orang yang harus ditambahkan?",
+    pilihan: ["6", "8", "9", "12", "15"],
+    jawaban: "9",
+    bahas: "Total pekerjaan 6 × 10 = 60 hari kerja. Untuk 4 hari diperlukan 60 ÷ 4 = 15 orang. Tambahannya 15 − 6 = 9 orang. Hati-hati, 15 adalah jumlah seluruhnya."
+  },
+  {
+    jenis: "Hitungan",
+    tanya: "Harga tas Rp250.000 didiskon 20%, lalu harga setelah diskon didiskon lagi 10%. Berapa yang harus dibayar?",
+    pilihan: ["Rp170.000", "Rp175.000", "Rp180.000", "Rp185.000", "Rp200.000"],
+    jawaban: "Rp180.000",
+    bahas: "Diskon pertama: 250.000 × 80% = 200.000. Diskon kedua: 200.000 × 90% = 180.000. Dua diskon itu tidak boleh langsung dijumlahkan menjadi 30%."
+  },
+  {
+    jenis: "Hitungan",
+    tanya: "Rudi berangkat dengan kecepatan 60 km/jam dan pulang lewat jalan yang sama dengan kecepatan 40 km/jam. Berapa kecepatan rata-rata seluruh perjalanannya?",
+    pilihan: ["45 km/jam", "48 km/jam", "50 km/jam", "52 km/jam", "55 km/jam"],
+    jawaban: "48 km/jam",
+    bahas: "Misalkan jaraknya 120 km. Berangkat 2 jam dan pulang 3 jam, jadi 240 km ditempuh dalam 5 jam. Rata-ratanya 240 ÷ 5 = 48 km/jam, bukan 50."
+  },
+  {
+    jenis: "Perbandingan",
+    tanya: "Perbandingan uang Ani dan Budi adalah 3 : 5. Selisih uang mereka Rp40.000. Berapa jumlah uang mereka berdua?",
+    pilihan: ["Rp100.000", "Rp120.000", "Rp140.000", "Rp160.000", "Rp200.000"],
+    jawaban: "Rp160.000",
+    bahas: "Selisihnya 5 − 3 = 2 bagian, senilai Rp40.000, jadi 1 bagian Rp20.000. Jumlahnya 3 + 5 = 8 bagian, yaitu 8 × 20.000 = Rp160.000."
+  },
+  {
+    jenis: "Analitis",
+    tanya: "Lima orang antre: Adi, Bima, Citra, Dewi, dan Eko. Citra paling depan. Bima tepat di belakang Adi. Eko di belakang Bima. Dewi tepat di belakang Eko. Siapa yang berada tepat di tengah?",
+    pilihan: ["Adi", "Bima", "Citra", "Dewi", "Eko"],
+    jawaban: "Bima",
+    bahas: "Citra di urutan 1. Adi dan Bima berurutan, disusul Eko dan Dewi. Antreannya: Citra, Adi, Bima, Eko, Dewi. Urutan ketiga adalah Bima."
+  }
+];
+
+const POIN = 5; // nilai untuk setiap jawaban benar
+
+/* ============ MESIN KUIS ============ */
+const layar = document.getElementById("layar");
+let soal, nomor, hasil, mulai;
+
+function acak(daftar) {
+  const a = daftar.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buat(tag, kelas, teks) {
+  const el = document.createElement(tag);
+  if (kelas) el.className = kelas;
+  if (teks !== undefined) el.textContent = teks;
+  return el;
+}
+
+function tombol(kelas, teks, aksi) {
+  const b = buat("button", kelas, teks);
+  b.type = "button";
+  b.onclick = aksi;
+  return b;
+}
+
+function awal() {
+  layar.replaceChildren(
+    buat("h1", "", "Latihan TIU CPNS"),
+    buat("p", "", SOAL.length + " soal: deret angka, analogi, logika, dan hitungan. Pembahasan muncul setelah setiap jawaban."),
+    buat("p", "redup", "Gratis, tanpa daftar. Ini soal latihan buatan Umbi Negeri, bukan soal resmi seleksi CPNS."),
+    tombol("utama", "Mulai", mulaiKuis)
+  );
+}
+
+function mulaiKuis() {
+  soal = acak(SOAL).map(s => ({ ...s, pilihan: acak(s.pilihan) }));
+  nomor = 0; hasil = []; mulai = Date.now();
+  tampil();
+}
+
+function lembar() {
+  const l = buat("div", "lembar");
+  l.setAttribute("aria-hidden", "true");
+  soal.forEach((_, i) => l.append(buat("span", i < hasil.length ? (hasil[i].benar ? "benar" : "salah") : i === nomor ? "kini" : "")));
+  return l;
+}
+
+function tampil() {
+  const s = soal[nomor];
+  const judul = buat("h2", "", s.tanya);
+  judul.tabIndex = -1;
+  const kotak = buat("div");
+  s.pilihan.forEach((p, i) => {
+    const b = tombol("pilihan", "", () => jawab(p));
+    b.dataset.nilai = p;
+    b.append(buat("b", "", "ABCDE"[i]), buat("span", "", p));
+    kotak.append(b);
+  });
+  const bahas = buat("div");
+  bahas.id = "bahas";
+  bahas.setAttribute("aria-live", "polite");
+  layar.replaceChildren(lembar(), buat("div", "redup", "Soal " + (nomor + 1) + " dari " + soal.length + " · " + s.jenis), judul, kotak, bahas);
+  window.scrollTo(0, 0);
+  judul.focus({ preventScroll: true });
+}
+
+function jawab(pilih) {
+  const s = soal[nomor], benar = pilih === s.jawaban;
+  hasil.push({ soal: s, pilih, benar });
+  layar.querySelectorAll(".pilihan").forEach(b => {
+    b.disabled = true;
+    if (b.dataset.nilai === s.jawaban) b.classList.add("benar");
+    else if (b.dataset.nilai === pilih) b.classList.add("salah");
+  });
+  layar.querySelector(".lembar").replaceWith(lembar());
+  const kotak = buat("div", "bahas");
+  kotak.append(buat("strong", "", benar ? "Benar" : "Belum tepat. Jawabannya: " + s.jawaban), buat("p", "", s.bahas));
+  const akhir = nomor === soal.length - 1;
+  const lanjut = tombol("utama", akhir ? "Lihat skor" : "Soal berikutnya", () => { if (akhir) selesai(); else { nomor++; tampil(); } });
+  const tempat = document.getElementById("bahas");
+  tempat.append(kotak, lanjut);
+  lanjut.scrollIntoView({ block: "nearest" });
+}
+
+function selesai() {
+  const jumlah = hasil.filter(h => h.benar).length;
+  const nilai = jumlah * POIN, maks = soal.length * POIN;
+  const detik = Math.round((Date.now() - mulai) / 1000);
+  const waktu = Math.floor(detik / 60) + " menit " + (detik % 60) + " detik";
+  const skor = buat("div", "skor", nilai);
+  skor.append(buat("small", "", " / " + maks));
+  layar.replaceChildren(lembar(), skor, buat("p", "", jumlah + " dari " + soal.length + " jawaban benar, dalam " + waktu + "."));
+
+  const bagi = tombol("utama", "Bagikan skor", async () => {
+    const teks = "Skor latihan TIU CPNS saya " + nilai + "/" + maks + ". Coba juga:";
+    const url = location.href.split("#")[0];
+    try {
+      if (navigator.share) await navigator.share({ text: teks, url });
+      else { await navigator.clipboard.writeText(teks + " " + url); bagi.textContent = "Tersalin, tinggal tempel"; }
+    } catch (e) {
+      if (e.name !== "AbortError") bagi.textContent = "Gagal membagikan, salin alamat halaman ini";
+    }
+  });
+  layar.append(bagi, tombol("kedua", "Ulangi kuis", mulaiKuis));
+
+  const keliru = hasil.filter(h => !h.benar);
+  if (keliru.length) {
+    layar.append(buat("h2", "", "Pelajari lagi"));
+    keliru.forEach(h => {
+      const u = buat("div", "ulas");
+      u.append(buat("strong", "", h.soal.tanya), buat("p", "redup", "Jawaban Anda: " + h.pilih), buat("p", "", "Jawaban benar: " + h.soal.jawaban), buat("p", "", h.soal.bahas));
+      layar.append(u);
+    });
+  }
+  layar.querySelector("h2")?.style.setProperty("margin-top", "36px");
+  window.scrollTo(0, 0);
+}
+
+awal();
+</script>
+</body>
+</html>
