@@ -270,6 +270,13 @@ function selesai() {
     }
   });
   layar.append(bagi, tombol("kedua", "Ulangi kuis", mulaiKuis));
+    const usul = buat("a", "merek", "Ada materi yang membingungkan? Usulkan di sini");
+  usul.href = "https://forms.gle/SMogNgKwCjbHrRaG8";
+  usul.target = "_blank";
+  usul.rel = "noopener";
+  const barisUsul = buat("p");
+  barisUsul.append(usul);
+  layar.append(barisUsul);
 
   const keliru = hasil.filter(h => !h.benar);
   if (keliru.length) {
