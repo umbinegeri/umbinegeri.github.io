@@ -55,6 +55,34 @@
    "jawaban" harus sama persis dengan salah satu "pilihan".
    Urutan soal dan pilihan diacak otomatis. */
 const SOAL = [
+  {
+    jenis: "Silogisme",
+    tanya: "Semua pegawai yang lulus pelatihan boleh mengikuti seleksi jabatan. Tidak ada pegawai kontrak yang boleh mengikuti seleksi jabatan. Kesimpulannya:",
+    pilihan: ["Semua pegawai kontrak lulus pelatihan", "Sebagian pegawai kontrak lulus pelatihan", "Tidak ada pegawai kontrak yang lulus pelatihan", "Semua yang boleh mengikuti seleksi jabatan lulus pelatihan", "Semua yang tidak lulus pelatihan adalah pegawai kontrak"],
+    jawaban: "Tidak ada pegawai kontrak yang lulus pelatihan",
+    bahas: "Yang lulus pelatihan pasti boleh ikut seleksi. Pegawai kontrak tidak boleh ikut seleksi, jadi tidak mungkin ada yang lulus pelatihan."
+  },
+  {
+    jenis: "Perbandingan kuantitatif",
+    tanya: "P = 25% dari 480 dan Q = 40% dari 300. Hubungan yang benar adalah:",
+    pilihan: ["P > Q", "P < Q", "P = Q", "P = 2Q", "Hubungan P dan Q tidak dapat ditentukan"],
+    jawaban: "P = Q",
+    bahas: "P = 25% × 480 = 120. Q = 40% × 300 = 120. Jadi P = Q."
+  },
+  {
+    jenis: "Deret angka",
+    tanya: "5, 6, 8, 11, 15, 20, ...",
+    pilihan: ["24", "25", "26", "27", "30"],
+    jawaban: "26",
+    bahas: "Selisihnya bertambah satu setiap langkah: 1, 2, 3, 4, 5. Selisih berikutnya 6, jadi 20 + 6 = 26."
+  },
+  {
+    jenis: "Analitis",
+    tanya: "Rani, Sari, Tono, Umar, dan Vina piket dari Senin sampai Jumat, satu orang setiap hari. Tono piket hari Rabu. Rani piket tepat sehari sebelum Sari. Vina piket setelah Tono. Umar piket setelah Vina. Siapa yang piket hari Kamis?",
+    pilihan: ["Rani", "Sari", "Tono", "Umar", "Vina"],
+    jawaban: "Vina",
+    bahas: "Tono hari Rabu. Vina lalu Umar piket setelahnya, jadi Vina hari Kamis dan Umar hari Jumat. Sisanya, Rani hari Senin dan Sari hari Selasa."
+  },
     {
     jenis: "Hitungan",
     tanya: "Rata-rata nilai 4 peserta adalah 75. Setelah nilai peserta kelima dimasukkan, rata-ratanya menjadi 78. Berapa nilai peserta kelima?",
