@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Latihan TIU CPNS - Umbi Negeri</title>
-<meta name="description" content="15 soal latihan TIU CPNS gratis, lengkap dengan skor dan pembahasan.">
+<meta name="description" content="35 soal latihan TIU CPNS gratis, lengkap dengan skor dan pembahasan.">
 <style>
   :root { --hijau: #1d7f52; --hijau-muda: #e3f4ea; --tinta: #17352a; --redup: #557264; --garis: #c4dccf; --merah: #b93434; --merah-muda: #fbe9e9; }
   * { box-sizing: border-box; }
@@ -20,11 +20,11 @@
   .kedua { width: 100%; min-height: 52px; margin-top: 12px; border: 2px solid var(--hijau); border-radius: 10px; background: #fff; color: var(--hijau); font-weight: 700; }
 
   /* Bulatan kemajuan, seperti lembar jawaban */
-  .lembar { display: flex; gap: 6px; margin: 24px 0; }
-  .lembar span { width: 20px; height: 20px; border: 2px solid var(--garis); border-radius: 50%; }
+  .lembar { display: flex; flex-wrap: wrap; gap: 5px; margin: 24px 0; }
+  .lembar span { width: 14px; height: 14px; border: 2px solid var(--garis); border-radius: 50%; }
   .lembar .kini { border-color: var(--tinta); }
   .lembar .benar { background: var(--hijau); border-color: var(--hijau); }
-  .lembar .salah { background: #fff; border-color: var(--merah); border-width: 5px; }
+  .lembar .salah { background: #fff; border-color: var(--merah); border-width: 4px; }
 
   .pilihan { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 54px; margin-bottom: 10px; padding: 10px 14px; text-align: left; background: #fff; border: 2px solid var(--garis); border-radius: 10px; }
   .pilihan b { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border: 2px solid currentColor; border-radius: 50%; font-size: 14px; }
@@ -40,11 +40,21 @@
   .skor small { font-size: 26px; color: var(--redup); }
   .ulas { padding: 14px 0; border-top: 1px solid var(--garis); }
   .ulas p { margin: 4px 0; }
+
+  /* Soal bergambar */
+  .deret { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 22px; }
+  .deret.matriks { display: grid; width: max-content; }
+  .kotak { display: grid; place-items: center; width: 62px; height: 62px; background: #fff; border: 1px solid var(--garis); border-radius: 6px; }
+  .kotak.tanya { border: 2px dashed var(--redup); font-size: 26px; font-weight: 700; color: var(--redup); }
+  .samadengan { font-size: 24px; font-weight: 700; }
+  svg.gambar { width: 50px; height: 50px; display: block; }
+  .ulas svg.gambar { display: inline-block; vertical-align: middle; }
 </style>
 </head>
 <body>
 <main>
   <a class="merek" href="./">Umbi Negeri</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="arsir" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff"/><rect width="2.5" height="7" fill="#17352a"/></pattern></defs></svg>
   <div id="layar"></div>
   <noscript>Kuis ini memerlukan JavaScript. Aktifkan JavaScript di browser Anda.</noscript>
 </main>
@@ -83,7 +93,7 @@ const SOAL = [
     jawaban: "Vina",
     bahas: "Tono hari Rabu. Vina lalu Umar piket setelahnya, jadi Vina hari Kamis dan Umar hari Jumat. Sisanya, Rani hari Senin dan Sari hari Selasa."
   },
-    {
+  {
     jenis: "Hitungan",
     tanya: "Rata-rata nilai 4 peserta adalah 75. Setelah nilai peserta kelima dimasukkan, rata-ratanya menjadi 78. Berapa nilai peserta kelima?",
     pilihan: ["78", "81", "85", "90", "93"],
@@ -159,6 +169,159 @@ const SOAL = [
     pilihan: ["Adi", "Bima", "Citra", "Dewi", "Eko"],
     jawaban: "Bima",
     bahas: "Citra di urutan 1. Adi dan Bima berurutan, disusul Eko dan Dewi. Antreannya: Citra, Adi, Bima, Eko, Dewi. Urutan ketiga adalah Bima."
+  },
+  {
+    jenis: "Silogisme",
+    tanya: "Tidak ada peserta terlambat yang boleh masuk ruang ujian. Sebagian peserta dari luar kota terlambat. Kesimpulannya:",
+    pilihan: ["Semua peserta dari luar kota tidak boleh masuk ruang ujian", "Sebagian peserta dari luar kota tidak boleh masuk ruang ujian", "Semua yang tidak boleh masuk ruang ujian berasal dari luar kota", "Tidak ada peserta dari dalam kota yang terlambat", "Semua peserta dari luar kota terlambat"],
+    jawaban: "Sebagian peserta dari luar kota tidak boleh masuk ruang ujian",
+    bahas: "Peserta luar kota yang terlambat pasti tidak boleh masuk. Karena yang terlambat hanya disebut sebagian, kesimpulannya juga hanya untuk sebagian."
+  },
+  {
+    jenis: "Silogisme",
+    tanya: "Jika anggaran disetujui, kegiatan dimulai bulan Maret. Jika kegiatan dimulai bulan Maret, laporan selesai bulan Juni. Ternyata laporan tidak selesai bulan Juni. Kesimpulannya:",
+    pilihan: ["Anggaran disetujui", "Anggaran tidak disetujui", "Kegiatan dimulai bulan Maret", "Laporan selesai bulan Juli", "Kegiatan dibatalkan"],
+    jawaban: "Anggaran tidak disetujui",
+    bahas: "Telusuri mundur. Laporan tidak selesai bulan Juni, jadi kegiatan tidak dimulai bulan Maret, jadi anggaran tidak disetujui. Batal atau selesai bulan Juli tidak disebut dalam premis."
+  },
+  {
+    jenis: "Penalaran induktif",
+    tanya: "Dalam lima tahun terakhir, permintaan seragam di sebuah toko selalu naik pada bulan Juni dan kembali normal pada bulan Agustus. Sekarang bulan Mei. Perkiraan yang paling mungkin benar:",
+    pilihan: ["Permintaan seragam kemungkinan turun bulan depan", "Permintaan seragam kemungkinan naik bulan depan", "Permintaan seragam pasti naik dua kali lipat", "Permintaan seragam kemungkinan tinggi sepanjang tahun", "Toko kemungkinan berhenti menjual seragam pada bulan Agustus"],
+    jawaban: "Permintaan seragam kemungkinan naik bulan depan",
+    bahas: "Polanya berulang lima tahun: naik pada bulan Juni. Bulan depan adalah Juni, jadi permintaan kemungkinan naik. Besar kenaikannya tidak diketahui, jadi tidak bisa disebut pasti dua kali lipat."
+  },
+  {
+    jenis: "Penalaran induktif",
+    tanya: "Cabai di petak 1, 2, dan 3 disiram setiap pagi dan tumbuh subur. Cabai di petak 4 dan 5 disiram seminggu sekali dan layu. Bibit, tanah, dan pupuknya sama. Kesimpulan yang paling mungkin benar:",
+    pilihan: ["Semua jenis tanaman harus disiram setiap pagi", "Bibit di petak 4 dan 5 kemungkinan lebih buruk", "Penyiraman lebih sering kemungkinan membantu cabai tumbuh subur", "Pupuk tidak berguna bagi cabai", "Cabai pasti mati jika sehari tidak disiram"],
+    jawaban: "Penyiraman lebih sering kemungkinan membantu cabai tumbuh subur",
+    bahas: "Satu-satunya perbedaan yang disebut adalah penyiraman, jadi itulah penjelasan yang paling mungkin. Pilihan lain melampaui datanya atau bertentangan dengan keterangan bahwa bibitnya sama."
+  },
+  {
+    jenis: "Analitis",
+    tanya: "Lima kotak P, Q, R, S, dan T ditimbang. P lebih berat daripada Q. R lebih berat daripada P. S lebih ringan daripada Q. T lebih berat daripada R. Kotak mana yang terberat kedua?",
+    pilihan: ["P", "Q", "R", "S", "T"],
+    jawaban: "R",
+    bahas: "Urutan dari yang terberat: T, R, P, Q, S. Jadi yang terberat kedua adalah R."
+  },
+  {
+    jenis: "Analitis",
+    tanya: "Tim berisi 3 orang dipilih dari Ani, Budi, Cici, Deni, dan Edo. Edo harus dipilih. Jika Ani dipilih, Budi juga harus dipilih. Cici dan Deni tidak boleh dipilih bersama. Susunan mana yang memenuhi semua syarat?",
+    pilihan: ["Ani, Cici, Edo", "Cici, Deni, Edo", "Ani, Budi, Cici", "Ani, Budi, Edo", "Ani, Deni, Edo"],
+    jawaban: "Ani, Budi, Edo",
+    bahas: "Ani, Cici, Edo dan Ani, Deni, Edo gugur karena Ani dipilih tanpa Budi. Cici, Deni, Edo gugur karena Cici dan Deni bersama. Ani, Budi, Cici gugur karena tanpa Edo."
+  },
+  {
+    jenis: "Hitungan",
+    tanya: "0,75 × 160 + 45 ÷ 1,5 = ...",
+    pilihan: ["110", "120", "140", "150", "165"],
+    jawaban: "150",
+    bahas: "Kerjakan perkalian dan pembagian lebih dulu. 0,75 × 160 = 120 dan 45 ÷ 1,5 = 30. Jadi 120 + 30 = 150."
+  },
+  {
+    jenis: "Deret angka",
+    tanya: "81, 27, 54, 18, 36, ...",
+    pilihan: ["9", "12", "18", "24", "72"],
+    jawaban: "12",
+    bahas: "Polanya bergantian: dibagi 3, lalu dikali 2. 81 ÷ 3 = 27, 27 × 2 = 54, 54 ÷ 3 = 18, 18 × 2 = 36. Berikutnya 36 ÷ 3 = 12."
+  },
+  {
+    jenis: "Perbandingan kuantitatif",
+    tanya: "x = 3/4 dan y = 5/7. Hubungan yang benar adalah:",
+    pilihan: ["x > y", "x < y", "x = y", "x = 2y", "Hubungan x dan y tidak dapat ditentukan"],
+    jawaban: "x > y",
+    bahas: "Samakan penyebutnya menjadi 28. x = 21/28 dan y = 20/28. Jadi x > y."
+  },
+  {
+    jenis: "Perbandingan kuantitatif",
+    tanya: "a² = 36 dan b = 5. Hubungan yang benar adalah:",
+    pilihan: ["a > b", "a < b", "a = b", "a = b + 1", "Hubungan a dan b tidak dapat ditentukan"],
+    jawaban: "Hubungan a dan b tidak dapat ditentukan",
+    bahas: "a bisa bernilai 6 atau −6. Kalau 6, a lebih besar daripada b. Kalau −6, a lebih kecil daripada b. Jadi hubungannya tidak dapat ditentukan."
+  },
+  {
+    jenis: "Soal cerita",
+    tanya: "Keran A mengisi bak sampai penuh dalam 6 jam. Keran B mengisi bak yang sama dalam 3 jam. Jika keduanya dibuka bersama, bak penuh dalam berapa jam?",
+    pilihan: ["1,5 jam", "2 jam", "2,5 jam", "3 jam", "4,5 jam"],
+    jawaban: "2 jam",
+    bahas: "Dalam 1 jam, keran A mengisi 1/6 bak dan keran B mengisi 1/3 bak. Bersama-sama 1/6 + 2/6 = 1/2 bak per jam, jadi penuh dalam 2 jam."
+  },
+  {
+    jenis: "Soal cerita",
+    tanya: "Pedagang membeli 40 kg jeruk seharga Rp480.000. Ternyata 4 kg busuk dan tidak bisa dijual. Agar untung 20% dari modal, berapa harga jual per kg?",
+    pilihan: ["Rp14.000", "Rp14.400", "Rp15.000", "Rp16.000", "Rp17.500"],
+    jawaban: "Rp16.000",
+    bahas: "Uang yang harus didapat: 480.000 × 120% = 576.000. Jeruk yang bisa dijual: 40 − 4 = 36 kg. Harga per kg: 576.000 ÷ 36 = 16.000."
+  },
+
+  /* Soal bergambar. Teks yang diawali # diubah menjadi gambar oleh fungsi lukis(). */
+  {
+    jenis: "Serial gambar",
+    tanya: "Gambar mana yang melanjutkan urutan ini?",
+    gambar: ["#panah 0", "#panah 45", "#panah 90", "#panah 135", "?"],
+    pilihan: ["#panah 0", "#panah 90", "#panah 135", "#panah 180", "#panah 225"],
+    jawaban: "#panah 180",
+    bahas: "Panah berputar 45 derajat searah jarum jam setiap langkah. Setelah serong kanan bawah, panah mengarah lurus ke bawah."
+  },
+  {
+    jenis: "Serial gambar",
+    tanya: "Gambar mana yang melanjutkan urutan ini?",
+    gambar: ["#segitiga penuh", "#persegi kosong", "#segilima penuh", "?"],
+    pilihan: ["#segienam kosong", "#segienam penuh", "#segilima kosong", "#persegi penuh", "#segitiga kosong"],
+    jawaban: "#segienam kosong",
+    bahas: "Jumlah sisinya bertambah satu: 3, 4, 5, lalu 6. Isinya bergantian penuh dan kosong. Jadi segi enam kosong."
+  },
+  {
+    jenis: "Serial gambar",
+    tanya: "Gambar mana yang melanjutkan urutan ini?",
+    gambar: ["#pojok 1 penuh", "#pojok 2 kosong", "#pojok 3 penuh", "#pojok 4 kosong", "?"],
+    pilihan: ["#pojok 1 penuh", "#pojok 1 kosong", "#pojok 2 penuh", "#pojok 3 kosong", "#pojok 4 penuh"],
+    jawaban: "#pojok 1 penuh",
+    bahas: "Lingkaran kecil berpindah ke pojok berikutnya searah jarum jam, dan isinya bergantian penuh dan kosong. Setelah kiri bawah kosong, berikutnya kiri atas penuh."
+  },
+  {
+    jenis: "Analogi gambar",
+    tanya: "Hubungan gambar 1 dengan 2 sama dengan hubungan gambar 3 dengan ...",
+    gambar: ["#lingkaran kosong", "#lingkaran penuh kecil", "=", "#persegi kosong", "?"],
+    pilihan: ["#persegi penuh kecil", "#persegi kosong kecil", "#persegi penuh", "#lingkaran penuh kecil", "#segitiga penuh kecil"],
+    jawaban: "#persegi penuh kecil",
+    bahas: "Bentuknya tetap, ukurannya mengecil, dan isinya berubah dari kosong menjadi penuh. Persegi besar kosong menjadi persegi kecil penuh."
+  },
+  {
+    jenis: "Analogi gambar",
+    tanya: "Hubungan gambar 1 dengan 2 sama dengan hubungan gambar 3 dengan ...",
+    gambar: ["#persegi kosong isi-lingkaran-penuh", "#lingkaran kosong isi-persegi-penuh", "=", "#segitiga kosong isi-persegi-penuh", "?"],
+    pilihan: ["#persegi kosong isi-segitiga-penuh", "#persegi kosong isi-segitiga-kosong", "#segitiga kosong isi-persegi-kosong", "#lingkaran kosong isi-segitiga-penuh", "#persegi kosong isi-lingkaran-penuh"],
+    jawaban: "#persegi kosong isi-segitiga-penuh",
+    bahas: "Bentuk luar dan bentuk dalam bertukar tempat, sedangkan bentuk dalam tetap penuh. Segitiga berisi persegi menjadi persegi berisi segitiga penuh."
+  },
+  {
+    jenis: "Penalaran matriks",
+    tanya: "Gambar mana yang mengisi kotak kosong?",
+    kolom: 3,
+    gambar: ["#lingkaran kosong", "#lingkaran arsir", "#lingkaran penuh", "#persegi kosong", "#persegi arsir", "#persegi penuh", "#segitiga kosong", "#segitiga arsir", "?"],
+    pilihan: ["#segitiga penuh", "#segitiga arsir", "#segitiga kosong", "#persegi penuh", "#lingkaran penuh"],
+    jawaban: "#segitiga penuh",
+    bahas: "Setiap baris memakai bentuk yang sama. Setiap kolom memakai isi yang sama: kosong, bergaris, lalu penuh. Baris ketiga kolom ketiga adalah segitiga penuh."
+  },
+  {
+    jenis: "Penalaran matriks",
+    tanya: "Gambar mana yang mengisi kotak kosong?",
+    kolom: 3,
+    gambar: ["#titik 1", "#titik 2", "#titik 3", "#titik 2", "#titik 2", "#titik 4", "#titik 1", "#titik 4", "?"],
+    pilihan: ["#titik 2", "#titik 3", "#titik 4", "#titik 5", "#titik 6"],
+    jawaban: "#titik 5",
+    bahas: "Di setiap baris, jumlah titik kolom pertama ditambah kolom kedua sama dengan kolom ketiga. 1 + 2 = 3, 2 + 2 = 4, jadi 1 + 4 = 5."
+  },
+  {
+    jenis: "Penalaran matriks",
+    tanya: "Gambar mana yang mengisi kotak kosong?",
+    kolom: 3,
+    gambar: ["#panah 0", "#panah 90", "#panah 180", "#panah 90", "#panah 180", "#panah 270", "#panah 180", "#panah 270", "?"],
+    pilihan: ["#panah 0", "#panah 45", "#panah 90", "#panah 180", "#panah 270"],
+    jawaban: "#panah 0",
+    bahas: "Dari kiri ke kanan, panah berputar 90 derajat searah jarum jam. Setelah mengarah ke kiri, panah mengarah ke atas."
   }
 ];
 
@@ -191,17 +354,83 @@ function tombol(kelas, teks, aksi) {
   return b;
 }
 
+/* Mengubah teks seperti "#segitiga penuh" menjadi gambar.
+   Bentuk: lingkaran, segitiga, persegi, segilima, segienam (isi: penuh, kosong, arsir; ukuran: kecil)
+   Lainnya: "#panah 90" (derajat), "#titik 3" (jumlah), "#pojok 1 penuh" (1 = kiri atas, searah jarum jam) */
+function lukis(kode) {
+  const k = kode.slice(1).split(" ");
+  const warna = { penuh: "#17352a", kosong: "#fff", arsir: "url(#arsir)" };
+  const garis = ' stroke="#17352a" stroke-width="2.5" stroke-linejoin="round"';
+  const bundar = (x, y, r, isi) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + warna[isi] + '"' + garis + '/>';
+  const bentuk = (nama, isi, r) => {
+    if (nama === "lingkaran") return bundar(30, 30, r, isi);
+    const sisi = { segitiga: 3, persegi: 4, segilima: 5, segienam: 6 }[nama];
+    const geser = nama === "segitiga" ? r / 5 : 0;
+    const titik = [];
+    for (let i = 0; i < sisi; i++) {
+      const s = (nama === "persegi" ? 45 : 0) + i * 360 / sisi;
+      titik.push((30 + r * Math.sin(s * Math.PI / 180)).toFixed(1) + "," + (30 + geser - r * Math.cos(s * Math.PI / 180)).toFixed(1));
+    }
+    return '<polygon points="' + titik.join(" ") + '" fill="' + warna[isi] + '"' + garis + '/>';
+  };
+  const bingkai = '<rect x="5" y="5" width="50" height="50" fill="#fff"' + garis + '/>';
+  let isi = "";
+  if (k[0] === "panah") {
+    isi = '<path transform="rotate(' + k[1] + ' 30 30)" d="M30 5 L45 24 H35 V55 H25 V24 H15 Z" fill="#17352a"/>';
+  } else if (k[0] === "titik") {
+    const a = [18, 18], b = [42, 18], c = [18, 42], d = [42, 42], t = [30, 30], e = [18, 30], f = [42, 30];
+    isi = bingkai + { 1: [t], 2: [a, d], 3: [a, t, d], 4: [a, b, c, d], 5: [a, b, c, d, t], 6: [a, b, c, d, e, f] }[k[1]].map(p => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4.5" fill="#17352a"/>').join("");
+  } else if (k[0] === "pojok") {
+    const p = [[17, 17], [43, 17], [43, 43], [17, 43]][k[1] - 1];
+    isi = bingkai + bundar(p[0], p[1], 6, k[2]);
+  } else {
+    isi = bentuk(k[0], k[1], k[2] === "kecil" ? 13 : 26);
+    const dalam = k.find(x => x.startsWith("isi-"));
+    if (dalam) { const d = dalam.split("-"); isi += bentuk(d[1], d[2], 10); }
+  }
+  const wadah = buat("span");
+  wadah.innerHTML = '<svg class="gambar" viewBox="0 0 60 60" role="img" aria-label="' + kode.slice(1).replace(/-/g, " ") + '">' + isi + '</svg>';
+  return wadah.firstChild;
+}
+
+// Menampilkan teks biasa atau gambar
+function isiAtau(p) { return p.startsWith("#") ? lukis(p) : buat("span", "", p); }
+
+function deretGambar(s) {
+  const d = buat("div", "deret" + (s.kolom ? " matriks" : ""));
+  if (s.kolom) d.style.gridTemplateColumns = "repeat(" + s.kolom + ", 62px)";
+  s.gambar.forEach(g => {
+    if (g === "=") return d.append(buat("span", "samadengan", "="));
+    const k = buat("div", "kotak" + (g === "?" ? " tanya" : ""), g === "?" ? "?" : undefined);
+    if (g !== "?") k.append(lukis(g));
+    d.append(k);
+  });
+  return d;
+}
+
 function awal() {
   layar.replaceChildren(
     buat("h1", "", "Latihan TIU CPNS"),
-    buat("p", "", SOAL.length + " soal: deret angka, silogisme, penalaran induktif, analitis, dan hitungan. Pembahasan muncul setelah setiap jawaban."),
+    buat("p", "", "Soal verbal, numerik, dan figural. Pembahasan muncul setelah setiap jawaban."),
     buat("p", "redup", "Gratis, tanpa daftar. Ini soal latihan buatan Umbi Negeri, bukan soal resmi seleksi CPNS."),
-    tombol("utama", "Mulai", mulaiKuis)
+    tombol("utama", "Latihan cepat 10 soal", () => mulaiKuis(pilihCepat())),
+    tombol("kedua", "Simulasi lengkap " + SOAL.length + " soal", () => mulaiKuis(SOAL))
   );
 }
 
-function mulaiKuis() {
-  soal = acak(SOAL).map(s => ({ ...s, pilihan: acak(s.pilihan) }));
+// Latihan cepat: 3 soal verbal, 4 numerik, 3 figural, diambil acak
+function pilihCepat() {
+  const verbal = ["Silogisme", "Logika", "Penalaran induktif", "Analitis"];
+  const ambil = (cocok, jumlah) => acak(SOAL.filter(cocok)).slice(0, jumlah);
+  return [
+    ...ambil(s => verbal.includes(s.jenis), 3),
+    ...ambil(s => !s.gambar && !verbal.includes(s.jenis), 4),
+    ...ambil(s => s.gambar, 3)
+  ];
+}
+
+function mulaiKuis(daftar) {
+  soal = acak(daftar).map(s => ({ ...s, pilihan: acak(s.pilihan) }));
   nomor = 0; hasil = []; mulai = Date.now();
   tampil();
 }
@@ -221,13 +450,13 @@ function tampil() {
   s.pilihan.forEach((p, i) => {
     const b = tombol("pilihan", "", () => jawab(p));
     b.dataset.nilai = p;
-    b.append(buat("b", "", "ABCDE"[i]), buat("span", "", p));
+    b.append(buat("b", "", "ABCDE"[i]), isiAtau(p));
     kotak.append(b);
   });
   const bahas = buat("div");
   bahas.id = "bahas";
   bahas.setAttribute("aria-live", "polite");
-  layar.replaceChildren(lembar(), buat("div", "redup", "Soal " + (nomor + 1) + " dari " + soal.length + " · " + s.jenis), judul, kotak, bahas);
+  layar.replaceChildren(lembar(), buat("div", "redup", "Soal " + (nomor + 1) + " dari " + soal.length + " · " + s.jenis), judul, ...(s.gambar ? [deretGambar(s)] : []), kotak, bahas);
   window.scrollTo(0, 0);
   judul.focus({ preventScroll: true });
 }
@@ -242,7 +471,7 @@ function jawab(pilih) {
   });
   layar.querySelector(".lembar").replaceWith(lembar());
   const kotak = buat("div", "bahas");
-  kotak.append(buat("strong", "", benar ? "Benar" : "Belum tepat. Jawabannya: " + s.jawaban), buat("p", "", s.bahas));
+  kotak.append(buat("strong", "", benar ? "Benar" : "Belum tepat. " + (s.jawaban.startsWith("#") ? "Jawabannya yang berwarna hijau." : "Jawabannya: " + s.jawaban)), buat("p", "", s.bahas));
   const akhir = nomor === soal.length - 1;
   const lanjut = tombol("utama", akhir ? "Lihat skor" : "Soal berikutnya", () => { if (akhir) selesai(); else { nomor++; tampil(); } });
   const tempat = document.getElementById("bahas");
@@ -260,7 +489,7 @@ function selesai() {
   layar.replaceChildren(lembar(), skor, buat("p", "", jumlah + " dari " + soal.length + " jawaban benar, dalam " + waktu + "."));
 
   const bagi = tombol("utama", "Bagikan skor", async () => {
-    const teks = "Skor latihan TIU CPNS saya " + nilai + "/" + maks + ". Coba juga:";
+    const teks = "Skor latihan TIU CPNS saya " + nilai + "/" + maks + " (" + soal.length + " soal). Coba juga:";
     const url = location.href.split("#")[0];
     try {
       if (navigator.share) await navigator.share({ text: teks, url });
@@ -269,8 +498,8 @@ function selesai() {
       if (e.name !== "AbortError") bagi.textContent = "Gagal membagikan, salin alamat halaman ini";
     }
   });
-  layar.append(bagi, tombol("kedua", "Ulangi kuis", mulaiKuis));
-    const usul = buat("a", "merek", "Ada materi yang membingungkan? Usulkan di sini");
+  layar.append(bagi, tombol("kedua", "Latihan lagi", () => { awal(); window.scrollTo(0, 0); }));
+  const usul = buat("a", "merek", "Ada materi yang membingungkan? Usulkan di sini");
   usul.href = "https://forms.gle/SMogNgKwCjbHrRaG8";
   usul.target = "_blank";
   usul.rel = "noopener";
@@ -283,7 +512,12 @@ function selesai() {
     layar.append(buat("h2", "", "Pelajari lagi"));
     keliru.forEach(h => {
       const u = buat("div", "ulas");
-      u.append(buat("strong", "", h.soal.tanya), buat("p", "redup", "Jawaban Anda: " + h.pilih), buat("p", "", "Jawaban benar: " + h.soal.jawaban), buat("p", "", h.soal.bahas));
+      u.append(buat("strong", "", h.soal.tanya));
+      if (h.soal.gambar) u.append(deretGambar(h.soal));
+      const salah = buat("p", "redup", "Jawaban Anda: "), betul = buat("p", "", "Jawaban benar: ");
+      salah.append(isiAtau(h.pilih));
+      betul.append(isiAtau(h.soal.jawaban));
+      u.append(salah, betul, buat("p", "", h.soal.bahas));
       layar.append(u);
     });
   }
