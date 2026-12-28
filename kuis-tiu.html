@@ -19,23 +19,36 @@
   .utama { width: 100%; min-height: 52px; margin-top: 20px; border: 0; border-radius: 10px; background: var(--hijau); color: #fff; font-weight: 700; }
   .kedua { width: 100%; min-height: 52px; margin-top: 12px; border: 2px solid var(--hijau); border-radius: 10px; background: #fff; color: var(--hijau); font-weight: 700; }
 
-  /* Bulatan kemajuan, seperti lembar jawaban */
-  .lembar { display: flex; flex-wrap: wrap; gap: 5px; margin: 24px 0; }
-  .lembar span { width: 14px; height: 14px; border: 2px solid var(--garis); border-radius: 50%; }
-  .lembar .kini { border-color: var(--tinta); }
-  .lembar .benar { background: var(--hijau); border-color: var(--hijau); }
-  .lembar .salah { background: #fff; border-color: var(--merah); border-width: 4px; }
-
   .pilihan { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 54px; margin-bottom: 10px; padding: 10px 14px; text-align: left; background: #fff; border: 2px solid var(--garis); border-radius: 10px; }
   .pilihan b { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border: 2px solid currentColor; border-radius: 50%; font-size: 14px; }
-  .pilihan:disabled { cursor: default; color: var(--tinta); opacity: 1; }
-  .pilihan.benar { border-color: var(--hijau); background: var(--hijau-muda); }
-  .pilihan.benar b { background: var(--hijau); border-color: var(--hijau); color: #fff; }
-  .pilihan.salah { border-color: var(--merah); background: var(--merah-muda); }
-  .pilihan.salah b { background: var(--merah); border-color: var(--merah); color: #fff; }
+  .pilihan.dipilih { border-color: var(--hijau); background: var(--hijau-muda); }
+  .pilihan.dipilih b { background: var(--hijau); border-color: var(--hijau); color: #fff; }
 
-  .bahas { margin-top: 18px; padding: 16px; border-radius: 10px; background: #fff; border: 1px solid var(--garis); }
-  .bahas p { margin: 6px 0 0; }
+  .kepala { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; }
+  .kepala span:last-child { flex: none; }
+  .jarak { margin-top: 32px; }
+  .waktu { margin-top: 6px; font-size: 15px; }
+  .waktu strong { font-variant-numeric: tabular-nums; }
+  .kartu { margin: 20px 0; padding: 18px; background: #fff; border: 1px solid var(--garis); border-radius: 10px; }
+  .kartu p { margin: 4px 0 0; }
+  .kartu .besar { font-size: 24px; font-weight: 700; margin: 0 0 12px; }
+  .pindah { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+  .pindah button { margin: 0; }
+  .kedua:disabled { opacity: .4; cursor: default; }
+  .nomor { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 8px; margin: 12px 0 24px; }
+  .nomor button { height: 42px; padding: 0; border: 2px solid var(--garis); border-radius: 50%; width: 42px; background: #fff; font-size: 15px; font-weight: 700; }
+  .nomor .isi { background: var(--hijau); border-color: var(--hijau); color: #fff; }
+  .nomor .kini { box-shadow: 0 0 0 2px #f6fbf8, 0 0 0 4px var(--tinta); }
+  .saring { display: flex; gap: 10px; margin-bottom: 18px; }
+  .saring button { min-height: 44px; padding: 0 16px; border: 2px solid var(--garis); border-radius: 22px; background: #fff; font-weight: 700; font-size: 15px; }
+  .saring button[aria-pressed=true] { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+  .usul { margin: 28px 0; padding: 20px; background: #ffd95c; border-radius: 10px; color: #2b2410; }
+  .usul strong { display: block; font-size: 20px; line-height: 1.3; }
+  .usul p { margin: 6px 0 16px; }
+  .usul a { display: grid; place-items: center; min-height: 52px; border-radius: 10px; background: #2b2410; color: #fff; font-weight: 700; text-decoration: none; }
+  .tanda { font-size: 15px; font-weight: 700; }
+  .tanda.benar { color: var(--hijau); }
+  .tanda.salah { color: var(--merah); }
   .skor { font-size: 72px; font-weight: 800; line-height: 1; color: var(--hijau); margin: 28px 0 8px; }
   .skor small { font-size: 26px; color: var(--redup); }
   .ulas { padding: 14px 0; border-top: 1px solid var(--garis); }
@@ -329,7 +342,82 @@ const POIN = 5; // nilai untuk setiap jawaban benar
 
 /* ============ MESIN KUIS ============ */
 const layar = document.getElementById("layar");
-let soal, nomor, hasil, mulai;
+let soal, nomor, jawaban;
+
+/* ============ WAKTU (hanya simulasi lengkap) ============
+   Patokan: SKD berisi 110 soal dalam 100 menit, sekitar 55 detik per soal. */
+const PATOKAN = 55;       // detik per soal, batas "cukup"
+const CEPAT = 40;         // detik per soal, batas "cepat"
+let terpakai = 0;         // milidetik yang sudah berjalan
+let sejak = null;         // kapan penghitung terakhir dijalankan
+let berjalan = false;     // sedang mengerjakan soal?
+
+function pakaiWaktu() { return soal.length === SOAL.length; }
+function lama() { return terpakai + (sejak === null ? 0 : Date.now() - sejak); }
+function jalan() { berjalan = true; if (sejak === null) sejak = Date.now(); }
+function jeda() { terpakai = lama(); sejak = null; }
+function jam(ms) {
+  const d = Math.floor(ms / 1000);
+  return String(Math.floor(d / 60)).padStart(2, "0") + ":" + String(d % 60).padStart(2, "0");
+}
+setInterval(() => {
+  const el = document.getElementById("jam");
+  if (el) el.textContent = jam(lama());
+}, 500);
+// Waktu berhenti saat halaman ditutup atau berpindah aplikasi
+document.addEventListener("visibilitychange", () => {
+  if (!berjalan) return;
+  if (document.hidden) { jeda(); simpan(); } else jalan();
+});
+window.addEventListener("pagehide", () => { if (berjalan) { jeda(); simpan(); } });
+window.addEventListener("pageshow", () => { if (berjalan) jalan(); });
+
+function nilaiWaktu(benar, dijawab) {
+  if (!dijawab) return null;
+  const rata = Math.round(lama() / 1000 / dijawab);
+  const tepat = benar / dijawab;
+  let judul, saran;
+  if (rata <= CEPAT && tepat < 0.6) {
+    judul = "Cepat, tetapi kurang teliti";
+    saran = "Masih ada waktu untuk membaca lebih pelan dan memeriksa ulang jawaban.";
+  } else if (rata <= CEPAT) {
+    judul = "Sudah termasuk cepat";
+    saran = "Pertahankan. Sisa waktunya bisa dipakai untuk memeriksa ulang.";
+  } else if (rata <= PATOKAN) {
+    judul = "Cukup";
+    saran = "Kecepatan ini sudah sesuai patokan. Usahakan sedikit lebih cepat supaya ada waktu memeriksa ulang.";
+  } else {
+    judul = "Perlu ditingkatkan";
+    saran = "Lewati dulu soal yang lama, kerjakan yang mudah, lalu kembali lagi.";
+  }
+  if (dijawab < soal.length) saran += " Rata-rata dihitung dari " + dijawab + " soal yang dijawab.";
+  return { judul, rata, saran };
+}
+
+/* ============ SIMPAN SEMENTARA ============
+   Jawaban disimpan di browser peserta saja, tidak dikirim ke mana pun. */
+const KUNCI = "umbinegeri-kuis-tiu";
+function tanda(s) { return s.tanya + "|" + (s.gambar || []).join(","); }
+function simpan() {
+  try {
+    localStorage.setItem(KUNCI, JSON.stringify({ soal: soal.map(s => ({ t: tanda(s), p: s.pilihan })), jawaban, nomor, waktu: lama() }));
+  } catch (e) { /* penyimpanan tidak tersedia, kuis tetap jalan */ }
+}
+function hapusSimpanan() { try { localStorage.removeItem(KUNCI); } catch (e) {} }
+function bacaSimpanan() {
+  try {
+    const d = JSON.parse(localStorage.getItem(KUNCI));
+    if (!d) return null;
+    const daftar = d.soal.map(x => {
+      const s = SOAL.find(y => tanda(y) === x.t);
+      // Kalau soal sudah diubah pemilik kuis, simpanan lama tidak dipakai
+      if (!s || s.pilihan.length !== x.p.length || !x.p.every(p => s.pilihan.includes(p))) throw 0;
+      return { ...s, pilihan: x.p };
+    });
+    if (!daftar.length || d.jawaban.length !== daftar.length) throw 0;
+    return { soal: daftar, jawaban: d.jawaban, nomor: Math.min(d.nomor || 0, daftar.length - 1), waktu: d.waktu || 0 };
+  } catch (e) { hapusSimpanan(); return null; }
+}
 
 function acak(daftar) {
   const a = daftar.slice();
@@ -409,13 +497,32 @@ function deretGambar(s) {
 }
 
 function awal() {
-  layar.replaceChildren(
+  berjalan = false;
+  const lanjut = bacaSimpanan();
+  const isi = [
     buat("h1", "", "Latihan TIU CPNS"),
-    buat("p", "", "Soal verbal, numerik, dan figural. Pembahasan muncul setelah setiap jawaban."),
-    buat("p", "redup", "Gratis, tanpa daftar. Ini soal latihan buatan Umbi Negeri, bukan soal resmi seleksi CPNS."),
-    tombol("utama", "Latihan cepat 10 soal", () => mulaiKuis(pilihCepat())),
-    tombol("kedua", "Simulasi lengkap " + SOAL.length + " soal", () => mulaiKuis(SOAL))
+    buat("p", "", "Soal verbal, numerik, dan figural. Jawaban bisa diubah sampai Anda menekan Selesai. Skor dan pembahasan muncul di akhir.")
+  ];
+  if (lanjut) {
+    const kartu = buat("div", "kartu");
+    kartu.append(
+      buat("strong", "", "Latihan Anda belum selesai"),
+      buat("p", "", lanjut.soal.length + " soal, sudah terjawab " + lanjut.jawaban.filter(x => x !== null).length + "."),
+      tombol("utama", "Lanjutkan", () => {
+        soal = lanjut.soal; jawaban = lanjut.jawaban; nomor = lanjut.nomor;
+        terpakai = lanjut.waktu; sejak = null;
+        jalan();
+        tampil();
+      })
+    );
+    isi.push(kartu, buat("p", "redup", "Atau mulai baru. Jawaban yang tersimpan akan dihapus."));
+  }
+  isi.push(
+    tombol(lanjut ? "kedua" : "utama", "Latihan cepat 10 soal", () => mulaiKuis(pilihCepat())),
+    tombol("kedua", "Simulasi lengkap " + SOAL.length + " soal", () => mulaiKuis(SOAL)),
+    buat("p", "redup jarak", "Gratis, tanpa daftar. Jawaban hanya disimpan di perangkat Anda. Ini soal latihan buatan Umbi Negeri, bukan soal resmi seleksi CPNS.")
   );
+  layar.replaceChildren(...isi);
 }
 
 // Latihan cepat: 3 soal verbal, 4 numerik, 3 figural, diambil acak
@@ -431,63 +538,102 @@ function pilihCepat() {
 
 function mulaiKuis(daftar) {
   soal = acak(daftar).map(s => ({ ...s, pilihan: acak(s.pilihan) }));
-  nomor = 0; hasil = []; mulai = Date.now();
+  jawaban = soal.map(() => null); // null = belum dijawab
+  nomor = 0;
+  terpakai = 0; sejak = null;
+  jalan();
   tampil();
 }
 
-function lembar() {
-  const l = buat("div", "lembar");
-  l.setAttribute("aria-hidden", "true");
-  soal.forEach((_, i) => l.append(buat("span", i < hasil.length ? (hasil[i].benar ? "benar" : "salah") : i === nomor ? "kini" : "")));
-  return l;
+function ke(i) { nomor = i; tampil(); }
+function terjawab() { return jawaban.filter(j => j !== null).length; }
+
+// Tombol nomor soal. Yang sudah dijawab berwarna hijau.
+function daftarNomor() {
+  const d = buat("div", "nomor");
+  soal.forEach((_, i) => {
+    const b = tombol((jawaban[i] !== null ? "isi" : "") + (i === nomor ? " kini" : ""), i + 1, () => ke(i));
+    b.setAttribute("aria-label", "Soal " + (i + 1) + (jawaban[i] !== null ? ", sudah dijawab" : ", belum dijawab"));
+    if (i === nomor) b.setAttribute("aria-current", "true");
+    d.append(b);
+  });
+  return d;
 }
 
 function tampil() {
   const s = soal[nomor];
   const judul = buat("h2", "", s.tanya);
   judul.tabIndex = -1;
+  const kepala = buat("div", "kepala redup");
+  const status = buat("span");
+  kepala.append(buat("span", "", "Soal " + (nomor + 1) + " dari " + soal.length + " · " + s.jenis), status);
+  const penghitung = buat("div", "waktu");
+  if (pakaiWaktu()) {
+    const angka = buat("strong", "", jam(lama()));
+    angka.id = "jam";
+    penghitung.append("Waktu berjalan ", angka);
+  }
   const kotak = buat("div");
+  let navigasi = daftarNomor();
+  const segarkan = () => {
+    status.textContent = "Terjawab " + terjawab();
+    kotak.querySelectorAll(".pilihan").forEach(b => {
+      const dipilih = b.dataset.nilai === jawaban[nomor];
+      b.classList.toggle("dipilih", dipilih);
+      b.setAttribute("aria-pressed", dipilih);
+    });
+    const baru = daftarNomor();
+    navigasi.replaceWith(baru);
+    navigasi = baru;
+  };
   s.pilihan.forEach((p, i) => {
-    const b = tombol("pilihan", "", () => jawab(p));
+    const b = tombol("pilihan", "", () => { jawaban[nomor] = p; segarkan(); simpan(); });
     b.dataset.nilai = p;
     b.append(buat("b", "", "ABCDE"[i]), isiAtau(p));
     kotak.append(b);
   });
-  const bahas = buat("div");
-  bahas.id = "bahas";
-  bahas.setAttribute("aria-live", "polite");
-  layar.replaceChildren(lembar(), buat("div", "redup", "Soal " + (nomor + 1) + " dari " + soal.length + " · " + s.jenis), judul, ...(s.gambar ? [deretGambar(s)] : []), kotak, bahas);
+  const mundur = tombol("kedua", "Sebelumnya", () => ke(nomor - 1));
+  mundur.disabled = nomor === 0;
+  const akhir = nomor === soal.length - 1;
+  const pindah = buat("div", "pindah");
+  pindah.append(mundur, tombol("utama", akhir ? "Selesai" : "Berikutnya", () => akhir ? konfirmasi() : ke(nomor + 1)));
+  layar.replaceChildren(kepala, ...(pakaiWaktu() ? [penghitung] : []), judul, ...(s.gambar ? [deretGambar(s)] : []), kotak, pindah, buat("p", "redup jarak", "Daftar soal. Yang hijau sudah dijawab."), navigasi);
+  if (!akhir) layar.append(tombol("kedua", "Selesai dan lihat skor", konfirmasi));
+  segarkan();
+  simpan();
   window.scrollTo(0, 0);
   judul.focus({ preventScroll: true });
 }
 
-function jawab(pilih) {
-  const s = soal[nomor], benar = pilih === s.jawaban;
-  hasil.push({ soal: s, pilih, benar });
-  layar.querySelectorAll(".pilihan").forEach(b => {
-    b.disabled = true;
-    if (b.dataset.nilai === s.jawaban) b.classList.add("benar");
-    else if (b.dataset.nilai === pilih) b.classList.add("salah");
-  });
-  layar.querySelector(".lembar").replaceWith(lembar());
-  const kotak = buat("div", "bahas");
-  kotak.append(buat("strong", "", benar ? "Benar" : "Belum tepat. " + (s.jawaban.startsWith("#") ? "Jawabannya yang berwarna hijau." : "Jawabannya: " + s.jawaban)), buat("p", "", s.bahas));
-  const akhir = nomor === soal.length - 1;
-  const lanjut = tombol("utama", akhir ? "Lihat skor" : "Soal berikutnya", () => { if (akhir) selesai(); else { nomor++; tampil(); } });
-  const tempat = document.getElementById("bahas");
-  tempat.append(kotak, lanjut);
-  lanjut.scrollIntoView({ block: "nearest" });
+function konfirmasi() {
+  const kosong = soal.length - terjawab();
+  const judul = buat("h1", "", "Akhiri latihan?");
+  judul.tabIndex = -1;
+  layar.replaceChildren(
+    judul,
+    buat("p", "", kosong ? kosong + " dari " + soal.length + " soal belum dijawab. Ketuk nomor yang belum hijau untuk mengisinya." : "Semua " + soal.length + " soal sudah dijawab."),
+    daftarNomor(),
+    buat("p", "redup", "Setelah diakhiri, jawaban tidak bisa diubah."),
+    tombol("utama", "Ya, akhiri", selesai),
+    tombol("kedua", "Kembali ke soal", tampil)
+  );
+  window.scrollTo(0, 0);
+  judul.focus({ preventScroll: true });
 }
 
 function selesai() {
-  const jumlah = hasil.filter(h => h.benar).length;
-  const nilai = jumlah * POIN, maks = soal.length * POIN;
-  const detik = Math.round((Date.now() - mulai) / 1000);
+  jeda();
+  berjalan = false;
+  hapusSimpanan();
+  const detik = Math.round(lama() / 1000);
   const waktu = Math.floor(detik / 60) + " menit " + (detik % 60) + " detik";
+  const hasil = soal.map((s, i) => ({ soal: s, no: i + 1, pilih: jawaban[i], benar: jawaban[i] === s.jawaban }));
+  const benar = hasil.filter(h => h.benar).length;
+  const kosong = hasil.filter(h => h.pilih === null).length;
+  const nilai = benar * POIN, maks = soal.length * POIN;
+
   const skor = buat("div", "skor", nilai);
   skor.append(buat("small", "", " / " + maks));
-  layar.replaceChildren(lembar(), skor, buat("p", "", jumlah + " dari " + soal.length + " jawaban benar, dalam " + waktu + "."));
-
   const bagi = tombol("utama", "Bagikan skor", async () => {
     const teks = "Skor latihan TIU CPNS saya " + nilai + "/" + maks + " (" + soal.length + " soal). Coba juga:";
     const url = location.href.split("#")[0];
@@ -498,31 +644,73 @@ function selesai() {
       if (e.name !== "AbortError") bagi.textContent = "Gagal membagikan, salin alamat halaman ini";
     }
   });
-  layar.append(bagi, tombol("kedua", "Latihan lagi", () => { awal(); window.scrollTo(0, 0); }));
-  const usul = buat("a", "merek", "Ada materi yang membingungkan? Usulkan di sini");
-  usul.href = "https://forms.gle/SMogNgKwCjbHrRaG8";
-  usul.target = "_blank";
-  usul.rel = "noopener";
-  const barisUsul = buat("p");
-  barisUsul.append(usul);
-  layar.append(barisUsul);
 
-  const keliru = hasil.filter(h => !h.benar);
-  if (keliru.length) {
-    layar.append(buat("h2", "", "Pelajari lagi"));
-    keliru.forEach(h => {
-      const u = buat("div", "ulas");
-      u.append(buat("strong", "", h.soal.tanya));
-      if (h.soal.gambar) u.append(deretGambar(h.soal));
-      const salah = buat("p", "redup", "Jawaban Anda: "), betul = buat("p", "", "Jawaban benar: ");
-      salah.append(isiAtau(h.pilih));
-      betul.append(isiAtau(h.soal.jawaban));
-      u.append(salah, betul, buat("p", "", h.soal.bahas));
-      layar.append(u);
-    });
-  }
-  layar.querySelector("h2")?.style.setProperty("margin-top", "36px");
+  // Pembahasan: yang belum tepat saja, atau semua soal
+  const belum = hasil.filter(h => !h.benar);
+  const isi = buat("div");
+  const saring = buat("div", "saring");
+  const pilihSaring = (b, daftar) => {
+    saring.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    isi.replaceChildren(...daftar.map(ulasan));
+  };
+  const bSalah = tombol("", "Belum tepat (" + belum.length + ")", () => pilihSaring(bSalah, belum));
+  const bSemua = tombol("", "Semua (" + hasil.length + ")", () => pilihSaring(bSemua, hasil));
+  if (belum.length) saring.append(bSalah);
+  saring.append(bSemua);
+
+  layar.replaceChildren(
+    skor,
+    buat("p", "", benar + " benar, " + (soal.length - benar - kosong) + " salah, " + kosong + " tidak dijawab."),
+    ...(pakaiWaktu() ? [kotakWaktu(waktu, nilaiWaktu(benar, soal.length - kosong))] : []),
+    bagi,
+    tombol("kedua", "Latihan lagi", () => { awal(); window.scrollTo(0, 0); }),
+    kartuUsul("Materi apa yang masih bikin bingung?", "Tulis di sini, tanpa nama atau kontak. Usulan Anda bisa jadi bahan video Umbi Negeri berikutnya."),
+    buat("h2", "jarak", "Pembahasan"),
+    saring,
+    isi,
+    kartuUsul("Masih ada yang belum jelas?", "Beri tahu kami soal atau materi mana yang perlu dibahas.")
+  );
+  if (belum.length) pilihSaring(bSalah, belum); else pilihSaring(bSemua, hasil);
   window.scrollTo(0, 0);
+}
+
+// Ajakan mengisi form usulan materi
+const FORM = "https://forms.gle/SMogNgKwCjbHrRaG8";
+function kartuUsul(judul, teks) {
+  const k = buat("div", "usul");
+  const a = buat("a", "", "Usulkan materi");
+  a.href = FORM;
+  a.target = "_blank";
+  a.rel = "noopener";
+  k.append(buat("strong", "", judul), buat("p", "", teks), a);
+  return k;
+}
+
+function kotakWaktu(waktu, n) {
+  const k = buat("div", "kartu");
+  k.append(buat("span", "redup", "Waktu pengerjaan"), buat("p", "besar", waktu));
+  if (n) k.append(
+    buat("strong", "", "Kecepatan: " + n.judul),
+    buat("p", "", "Rata-rata " + n.rata + " detik per soal. " + n.saran),
+    buat("p", "redup", "Patokan: sekitar " + PATOKAN + " detik per soal, dihitung dari 110 soal SKD dalam 100 menit.")
+  );
+  return k;
+}
+
+function ulasan(h) {
+  const u = buat("div", "ulas");
+  const status = h.benar ? "Benar" : h.pilih === null ? "Tidak dijawab" : "Salah";
+  u.append(buat("p", h.benar ? "tanda benar" : "tanda salah", "Soal " + h.no + " · " + status), buat("strong", "", h.soal.tanya));
+  if (h.soal.gambar) u.append(deretGambar(h.soal));
+  if (!h.benar && h.pilih !== null) {
+    const p = buat("p", "redup", "Jawaban Anda: ");
+    p.append(isiAtau(h.pilih));
+    u.append(p);
+  }
+  const k = buat("p", "", "Jawaban benar: ");
+  k.append(isiAtau(h.soal.jawaban));
+  u.append(k, buat("p", "", h.soal.bahas));
+  return u;
 }
 
 awal();
