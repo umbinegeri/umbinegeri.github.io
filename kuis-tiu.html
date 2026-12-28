@@ -70,11 +70,11 @@ const SOAL = [
     bahas: "Ada dua deret yang berselang-seling. Deret pertama 2, 4, 8, 16 dan deret kedua 5, 10, 20. Keduanya dikali 2, jadi angka berikutnya 20 × 2 = 40."
   },
   {
-    jenis: "Analogi",
-    tanya: "PETANI : CANGKUL = ... : ...",
-    pilihan: ["Guru : Murid", "Nelayan : Jala", "Koki : Restoran", "Penjahit : Baju", "Pilot : Bandara"],
-    jawaban: "Nelayan : Jala",
-    bahas: "Cangkul adalah alat kerja petani, seperti jala adalah alat kerja nelayan. Restoran dan bandara adalah tempat, baju adalah hasil kerja, dan murid adalah orang yang diajar."
+    jenis: "Penalaran induktif",
+    tanya: "Kantor A, B, dan C membuka pendaftaran daring pada bulan yang berbeda. Di ketiganya, antrean loket berkurang sebulan kemudian. Bulan depan Kantor D, yang layanannya serupa, juga membuka pendaftaran daring. Kesimpulan yang paling mungkin benar:",
+    pilihan: ["Antrean loket Kantor D pasti hilang", "Antrean loket Kantor D kemungkinan berkurang", "Kantor D akan menutup semua loketnya", "Antrean loket Kantor D kemungkinan bertambah", "Semua warga lebih suka mendaftar secara daring"],
+    jawaban: "Antrean loket Kantor D kemungkinan berkurang",
+    bahas: "Penalaran induktif menarik perkiraan dari pola yang berulang. Polanya antrean berkurang, bukan hilang, dan hasilnya bersifat kemungkinan. Kata \"pasti\" dan \"semua\" melampaui informasi yang ada."
   },
   {
     jenis: "Silogisme",
@@ -159,7 +159,7 @@ function tombol(kelas, teks, aksi) {
 function awal() {
   layar.replaceChildren(
     buat("h1", "", "Latihan TIU CPNS"),
-    buat("p", "", SOAL.length + " soal: deret angka, analogi, logika, dan hitungan. Pembahasan muncul setelah setiap jawaban."),
+    buat("p", "", SOAL.length + " soal: deret angka, silogisme, penalaran induktif, analitis, dan hitungan. Pembahasan muncul setelah setiap jawaban."),
     buat("p", "redup", "Gratis, tanpa daftar. Ini soal latihan buatan Umbi Negeri, bukan soal resmi seleksi CPNS."),
     tombol("utama", "Mulai", mulaiKuis)
   );
