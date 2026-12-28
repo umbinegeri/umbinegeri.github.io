@@ -1,6 +1,6 @@
 # Belajar GitHub
 
-Halo, saya Misgi pengelola Umbi Negeri.
+Halo, saya pengelola Umbi Negeri.
 Di sini saya mencatat proses belajar GitHub dari nol.
 
 ## Target
